@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.egg
+
+# Node
+node_modules/
+dist/
+.next/
+out/
+.nuxt/
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# GCP
+*.json
+!*.example.json
+!firebase.json
+!.firebaserc
+service-account-key.json
+
+# ML models
+*.pkl
+*.h5
+*.pt
+*.onnx
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+frontend/dist/
+frontend/coverage/
+backend/coverage/
+backend/.pytest_cache/

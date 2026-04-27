@@ -1,0 +1,31 @@
+steps:
+  # Step 1: Build the container image for the backend
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/nutrilens-backend', './backend']
+
+  # Step 2: Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/nutrilens-backend']
+
+  # Step 3: Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'nutrilens-backend'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/nutrilens-backend'
+      - '--region'
+      - 'us-central1'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'ENVIRONMENT=production'
+      # Note: Sensitive env vars (Firebase keys, Neo4j URIs, Secret Keys) 
+      # should be managed in Google Cloud Secret Manager and referenced here using:
+      # --update-secrets=JWT_SECRET=jwt-secret:latest,...
+
+images:
+  - 'gcr.io/$PROJECT_ID/nutrilens-backend'
